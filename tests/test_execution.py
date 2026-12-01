@@ -129,8 +129,6 @@ def test_timeout_kills_the_command_and_keeps_the_sandbox(fake):
 
 def test_interrupt_kills_the_command_not_the_sandbox(fake, monkeypatch):
     """Ctrl-C during a command targets the command by pid."""
-    from tools import interrupt as interrupt_mod
-
     env = make_env()
     env._ensure_ready()
     sandbox = fake.only()
@@ -141,8 +139,7 @@ def test_interrupt_kills_the_command_not_the_sandbox(fake, monkeypatch):
     def _is_interrupted(*args, **kwargs):
         return interrupted.is_set()
 
-    monkeypatch.setattr(interrupt_mod, "is_interrupted", _is_interrupted)
-    monkeypatch.setattr("tools.environments.base.is_interrupted", _is_interrupted, raising=False)
+    monkeypatch.setattr("tools.environments.base.is_interrupted", _is_interrupted)
 
     timer = threading.Timer(0.4, interrupted.set)
     timer.start()

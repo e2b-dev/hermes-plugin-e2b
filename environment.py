@@ -524,7 +524,7 @@ def _ensure_sync_log_capture() -> None:
     with _capture_install_lock:
         if _capture_installed:
             return
-        logging.getLogger("tools.environments.file_sync").addHandler(_sync_log_capture)
+        hermes_file_sync.logger.addHandler(_sync_log_capture)
         _capture_installed = True
 
 
@@ -571,7 +571,7 @@ def _exit_watch_floor(sync_logger: logging.Logger) -> None:
 def _watch_sync() -> Iterator[_SyncOutcome]:
     """Run a FileSyncManager call and find out whether it worked."""
     _ensure_sync_log_capture()
-    sync_logger = logging.getLogger("tools.environments.file_sync")
+    sync_logger = hermes_file_sync.logger
     _enter_watch_floor(sync_logger)
     outcome = _SyncOutcome()
     stack = getattr(_watch_stack, "stack", None)

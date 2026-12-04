@@ -169,7 +169,11 @@ def test_core_policy_sites_classify_the_backend(hermes_install):
         os.environ["TERMINAL_ENV"] = "e2b"
 
         from tools import terminal_tool
-        from tools import file_tools, env_probe, skills_tool
+        from tools import file_tools, skills_tool
+        try:  # Hermes moved the probe from tools/ to agent/
+            from agent import environment_probe as env_probe
+        except ImportError:
+            from tools import env_probe
         from tools.environments import local as local_env
         from agent import prompt_builder
 

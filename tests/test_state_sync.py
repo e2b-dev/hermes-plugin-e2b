@@ -566,6 +566,8 @@ def test_a_silenced_file_sync_logger_cannot_hide_a_failed_pull(fake, hermes_home
     and restores the previous level afterwards."""
     import logging
 
+    from tools.environments import file_sync
+
     env = make_env(persistent=False)
     env._ensure_ready()
 
@@ -575,9 +577,9 @@ def test_a_silenced_file_sync_logger_cannot_hide_a_failed_pull(fake, hermes_home
         Path(dest).write_bytes(b"this is not a tar archive")
 
     env._sync_manager._bulk_download_fn = _corrupt_download
-    sync_logger = logging.getLogger("tools.environments.file_sync")
+    sync_logger = file_sync.logger
 
-    with caplog.at_level(logging.ERROR, logger="tools.environments.file_sync"):
+    with caplog.at_level(logging.ERROR, logger=sync_logger.name):
         assert not sync_logger.isEnabledFor(logging.WARNING), (
             "the premise is wrong — the logger is not silenced"
         )
